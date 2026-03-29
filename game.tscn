@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://b20r7ucu5bo00"]
 
-[ext_resource type="Texture2D" uid="uid://cmsunywnrf3cr" path="res://icon.svg" id="1_80nbo"]
 [ext_resource type="Texture2D" uid="uid://diicgn1oo8sdo" path="res://assets/Main_character/Chara - BlueIdle00000.png" id="2_hb5m1"]
 [ext_resource type="Texture2D" uid="uid://b3l3gu3uihdfy" path="res://assets/Main_character/Chara - BlueIdle00001.png" id="3_x5p1p"]
 [ext_resource type="Texture2D" uid="uid://bob615or421g2" path="res://assets/Main_character/Chara - BlueIdle00002.png" id="4_qhcbd"]
@@ -20,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://rrmctgdvwl33" path="res://assets/Main_character/Chara - BlueIdle00016.png" id="18_iu0sx"]
 [ext_resource type="Texture2D" uid="uid://d013rnowmkb5m" path="res://assets/Main_character/Chara - BlueIdle00017.png" id="19_4v2jo"]
 [ext_resource type="Texture2D" uid="uid://i45secdro0nk" path="res://assets/Main_character/Chara - BlueIdle00018.png" id="20_l1i01"]
+[ext_resource type="Texture2D" uid="uid://cfxb6k7drta7c" path="res://assets/Bat/Bat without VFX/Bat-Sleep.png" id="21_hb5m1"]
 [ext_resource type="Texture2D" uid="uid://bhlhjf6oujtyv" path="res://assets/Main_character/Chara - BlueIdle00019.png" id="21_r62pu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_klri6"]
@@ -90,12 +90,36 @@ animations = [{
 "speed": 15.0
 }]
 
-[node name="game" type="Node2D" unique_id=236885199]
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5p1p"]
+atlas = ExtResource("21_hb5m1")
+region = Rect2(0, 0, 64, 64)
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1617980876]
-position = Vector2(552.5, 93)
-scale = Vector2(0.8984375, 1)
-texture = ExtResource("1_80nbo")
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhcbd"]
+atlas = ExtResource("21_hb5m1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1jbl"]
+atlas = ExtResource("21_hb5m1")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vaj68"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5p1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhcbd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1jbl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="game" type="Node2D" unique_id=236885199]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=152570261]
 
@@ -104,4 +128,15 @@ position = Vector2(166.00002, 413)
 scale = Vector2(0.51953125, 0.47851563)
 sprite_frames = SubResource("SpriteFrames_klri6")
 autoplay = "default"
-frame_progress = 0.72010493
+frame_progress = 0.47868383
+
+[node name="CharacterBody2D2" type="CharacterBody2D" parent="." unique_id=207429428]
+position = Vector2(637, 344)
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D2" unique_id=1592847978]
+position = Vector2(-1, -1.9999981)
+scale = Vector2(3.1093752, 2.953125)
+sprite_frames = SubResource("SpriteFrames_vaj68")
+frame_progress = 0.78516066
+metadata/_edit_group_ = true
